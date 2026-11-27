@@ -1,4 +1,5 @@
 import {Swiper, SwiperSlide} from 'swiper/react';
+import type {Swiper as SwiperInstance} from 'swiper';
 import 'swiper/css';
 import {css} from '@emotion/react';
 import {LazyLoadImage} from 'react-lazy-load-image-component';
@@ -9,9 +10,14 @@ const Carousel = ({images}: {images: string[];}) => {
       <Swiper
         css={containerStyles}
         spaceBetween={16}
-        slidesPerView={3}
+        slidesPerView={5}
         centeredSlides={true}
         loop={images.length > 2}
+        observer={true}
+        observeParents={true}
+        onSwiper={(swiper: SwiperInstance) => {
+          requestAnimationFrame(() => swiper.update());
+        }}
       >
         {images.map((imageUrl, idx) => (
           <SwiperSlide key={imageUrl}>
@@ -31,20 +37,21 @@ const Carousel = ({images}: {images: string[];}) => {
 };
 
 const wrapStyles = css`
-  max-width: 1120px;
+  width: 100%;
+  box-sizing: border-box;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0;
   margin-top: -5px;
   margin-bottom: 30px;
 `;
 
 const containerStyles = css`
-  height: 360px;
+  height: 330px;
   overflow: visible;
   cursor: pointer;
 
   .swiper-slide {
-    height: 360px;
+    height: 330px;
     opacity: 0.15;
     transition: opacity 0.35s ease;
   }
